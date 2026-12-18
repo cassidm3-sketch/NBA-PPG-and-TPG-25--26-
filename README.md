@@ -3,6 +3,10 @@ In this project, I recorded the average points per game turnovers per game from 
 library(readr)
 data <- read_csv("nba_data - Sheet1.csv")
 
+# Operationalization Process:
+My operationalization process was taking two variables, points per game and turnovers per game, and turning them into numbers that I could actually measure and understand. I used points per game to measure scoring and turnovers per game to measure how often teams lose possession of the ball. I collected this information for all 30 NBA teams during the 2025–2026 season. This allowed me to compare the two variables and see if there was a relationship between them.
+
+
 # descriptive statistics
 mean(data$points_per_game)
 sd(data$points_per_game)
