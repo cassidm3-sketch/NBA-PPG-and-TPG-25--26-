@@ -1,2 +1,29 @@
 # NBA-PPG-and-TPG-25--26-
 In this project, I recorded the average points per game turnovers per game from all 30 NBA teams from the 2025 to 2026 NBA season.
+library(readr)
+data <- read_csv("nba_data - Sheet1.csv")
+
+# descriptive statistics
+mean(data$points_per_game)
+sd(data$points_per_game)
+min(data$points_per_game)
+max(data$points_per_game) 
+mean(data$turnovers_per_game)
+sd(data$turnovers_per_game)
+min(data$turnovers_per_game)
+max(data$turnovers_per_game)
+
+# linear regression test
+lm <- lm(points_per_game ~ turnovers_per_game, data = data)
+summary(lm)
+
+# scatter plot
+plot(data$turnovers_per_game, data$points_per_game,
+     xlab = "Turnovers per Game", ylab = "Points per Game")
+
+# add x line and y line for means
+meanx <- mean(data$turnovers_per_game)
+meany <- mean(data$points_per_game)
+
+abline(v = meanx, col = "black")
+abline(h = meany, col = "black")
